@@ -1,0 +1,40 @@
+{
+  "name": "apibot",
+  "version": "0.1.0",
+  "private": true,
+  "description": "API reseller platform: subscription plans + pay-as-you-go usage billing, multi-provider LLM gateway (OpenAI-compatible, Anthropic, Gemini), Vietnamese local payments (VNPay/MoMo/PayOS/Sepay).",
+  "scripts": {
+    "dev": "next dev -p 3000",
+    "build": "next build",
+    "start": "next start -p 3000",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "tsx scripts/migrate.ts",
+    "db:seed": "tsx scripts/seed.ts",
+    "postinstall": "node -e \"require('fs').existsSync('.env')||require('fs').copyFileSync('.env.example','.env')\""
+  },
+  "dependencies": {
+    "@tailwindcss/postcss": "^4.1.0",
+    "drizzle-orm": "^0.44.0",
+    "jose": "^6.0.10",
+    "lucide-react": "^0.525.0",
+    "next": "^15.4.0",
+    "postgres": "^3.4.5",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "recharts": "^2.15.0",
+    "tailwindcss": "^4.1.0",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "drizzle-kit": "^0.31.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0",
+    "vitest": "^3.0.0"
+  }
+}

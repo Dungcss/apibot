@@ -1,0 +1,162 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------------
+   OpenCode.ai / OpenCode Console carbon design tokens
+   --------------------------------------------------------------------------- */
+:root {
+  color-scheme: dark;
+  accent-color: #fafafa;
+  scrollbar-color: #3a3a3a #0c0c0c;
+  --oc-bg: #0c0c0c;
+  --oc-surface: #161616;
+  --oc-surface-2: #1a1a1a;
+  --oc-fill: #242424;
+  --oc-border: #2e2e2e;
+  --oc-border-strong: #4b4b4b;
+  --oc-faint: #878787;
+  --oc-muted: #8f8f8f;
+  --oc-secondary: #aeaeae;
+  --oc-emphasis: #dbdbdb;
+  --oc-text: #fafafa;
+  --oc-link: #6b8fff;
+  --oc-highlight: #c9b28a;
+  --oc-success: #8fbb9a;
+  --oc-warning: #cf9c80;
+  --oc-danger: #c98a88;
+}
+
+@theme {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --color-brand-50: #1a1a1a;
+  --color-brand-100: #242424;
+  --color-brand-200: #2e2e2e;
+  --color-brand-300: #4b4b4b;
+  --color-brand-400: #6b8fff;
+  --color-brand-500: #fafafa;
+  --color-brand-600: #fafafa;
+  --color-brand-700: #dbdbdb;
+  --color-brand-800: #aeaeae;
+  --color-brand-900: #161616;
+  --color-brand-950: #0c0c0c;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--oc-bg);
+    color: var(--oc-text);
+    scroll-padding-top: 5rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    background-color: var(--oc-bg);
+    color: var(--oc-text);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: #2e2e2e;
+    color: #fafafa;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--oc-link);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .oc-rail {
+    @apply mx-auto w-full max-w-[1184px] border-x border-[#2e2e2e];
+  }
+
+  .oc-rule {
+    @apply border-b border-[#2e2e2e];
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .card {
+    @apply rounded-[6px] border border-[#2e2e2e] bg-[#161616];
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-[5px] px-4 py-2 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-45;
+  }
+
+  .btn-primary {
+    @apply bg-[#fafafa] text-[#0c0c0c] hover:not-disabled:bg-[#e4e4e4];
+  }
+
+  .btn-secondary {
+    @apply border border-[#2e2e2e] bg-[#161616] text-[#fafafa] hover:not-disabled:border-[#4b4b4b] hover:not-disabled:bg-[#242424];
+  }
+
+  .btn-danger {
+    @apply border border-[#c98a88]/40 bg-[#c98a88]/10 text-[#c98a88] hover:not-disabled:border-[#c98a88]/70 hover:not-disabled:bg-[#c98a88]/20;
+  }
+
+  .btn-ghost {
+    @apply text-[#aeaeae] hover:not-disabled:bg-[#242424] hover:not-disabled:text-[#fafafa];
+  }
+
+  .btn-sm {
+    @apply rounded-[5px] px-3 py-1.5 text-xs;
+  }
+
+  .btn-lg {
+    @apply rounded-[5px] px-5 py-2.5 text-sm font-semibold;
+  }
+
+  .inline-code {
+    @apply rounded-[4px] border border-[#2e2e2e] bg-[#1a1a1a] px-1.5 py-0.5 font-mono text-xs text-[#dbdbdb];
+  }
+
+  .input {
+    @apply w-full rounded-[5px] border border-[#5e5e5e] bg-[#0c0c0c] px-3 py-2 text-sm text-[#fafafa] transition-colors placeholder:text-[#878787] focus:border-[#6b8fff] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6b8fff];
+  }
+
+  .label {
+    @apply mb-1.5 block text-xs font-medium uppercase tracking-[0.06em] text-[#8f8f8f];
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1 whitespace-nowrap rounded-[4px] px-2 py-0.5 font-mono text-[11px] font-medium;
+  }
+
+  .th {
+    @apply whitespace-nowrap border-b border-[#2e2e2e] bg-[#161616] px-4 py-3 text-left font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[#8f8f8f];
+  }
+
+  .td {
+    @apply border-b border-[#2e2e2e]/70 px-4 py-3 align-middle text-sm text-[#dbdbdb] tabular-nums;
+  }
+
+  .link {
+    @apply font-medium text-[#6b8fff] transition-colors hover:text-[#93b0ff] hover:underline;
+  }
+
+  .code-block {
+    @apply overflow-x-auto rounded-[6px] border border-[#2e2e2e] bg-[#0c0c0c] px-3.5 py-3 font-mono text-xs leading-relaxed text-[#dbdbdb];
+  }
+}
+
+@media (forced-colors: active) {
+  .btn,
+  .card,
+  .badge,
+  .input {
+    border: 1px solid ButtonText;
+  }
+}
